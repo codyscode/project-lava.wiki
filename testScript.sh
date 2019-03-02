@@ -15,7 +15,8 @@ if [ $1 == 'w' ]
 then
 	cd ..
 	cd project-lava.wiki
-	mv ~/project-lava/$2 ~/project-lava.wiki/
+	git pull
+	cp ~/project-lava/$2 ~/project-lava.wiki/
 	git add $2
 	git commit -m "Adding run to the Database"
 	git push
