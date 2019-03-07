@@ -12,7 +12,7 @@
 |   |-- 03_03_2019_23:07singleWire.csv<br>
 |   |-- 04_03_2019_01:35Test_Timer.csv<br>
 |   |-- 04_03_2019_01:35multiWire.csv<br>
-|   _-- 04_03_2019_01:35singleWire.csv<br>
+|   |-- 04_03_2019_01:35singleWire.csv<br>
 |-- Home.md<br>
 |-- _Footer.md<br>
 |-- file_structure.md<br>
@@ -20,6 +20,6 @@
 |-- test.txt<br>
 |-- test2.png<br>
 |-- testScript.sh.md<br>
-_-- testfile.csv<br>
+|-- testfile.csv<br>
 <br>
 1 directory, 21 files<br>
