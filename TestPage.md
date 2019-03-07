@@ -1,6 +1,6 @@
 Algorithm,Input,Output,Packet
-multiWire,1,1,3083980
-multiWire,1,2,2872729
+multiWire,1,1,3083980  
+multiWire,1,2,2872729  
 multiWire,1,3,2788215
 multiWire,1,4,2841395
 multiWire,1,5,2853102
