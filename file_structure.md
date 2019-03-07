@@ -19,8 +19,7 @@
 |-- mainScript.sh.md<br>
 |-- test.txt<br>
 |-- test2.png<br>
-|-- testScript.sh<br>
 |-- testScript.sh.md<br>
 `-- testfile.csv<br>
 <br>
-1 directory, 22 files<br>
+1 directory, 21 files<br>
