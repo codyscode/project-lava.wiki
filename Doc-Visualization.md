@@ -1,4 +1,4 @@
-#Visualization Python Script#
+# Visualization Python Script #
 
 The purpose of this script is to tangibly see the results of the runs of the framework code with various Algorithms. The python script parses through CSV data files that the framework will create to make scatter plots or Bar graphs to represent the data points in an easier manner. The “.csv” files will have the format:
 
