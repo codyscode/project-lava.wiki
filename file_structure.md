@@ -1,9 +1,6 @@
 .<br>
 |-- Algorithm3.md<br>
 |-- Data<br>
-|   |-- 03_03_2019_19:1803_03_2019_19:14Test_Timer.csv<br>
-|   |-- 03_03_2019_19:1803_03_2019_19:14multiWire.csv<br>
-|   |-- 03_03_2019_19:1803_03_2019_19:14singleWire.csv<br>
 |   |-- 03_03_2019_20:38Test_Timer.csv<br>
 |   |-- 03_03_2019_20:38multiWire.csv<br>
 |   |-- 03_03_2019_20:38singleWire.csv<br>
