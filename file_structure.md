@@ -1,5 +1,7 @@
 .<br>
 |-- Algorithm3.md<br>
+|-- DOC-mainScript.sh.md<br>
+|-- DOC-testScript.sh.md<br>
 |-- Data<br>
 |   |-- 03_03_2019_20:38Test_Timer.csv<br>
 |   |-- 03_03_2019_20:38multiWire.csv<br>
@@ -21,13 +23,13 @@
 |-- Doc-Wrapper.md<br>
 |-- Home.md<br>
 |-- _Footer.md<br>
+|-- bar_collection_2.png<br>
 |-- file_structure.md<br>
 |-- file_update.sh<br>
-|-- mainScript.sh.md<br>
 |-- tempData<br>
 |   |-- 03_03_2019_23_07multiWire.csv<br>
 |   |-- Test_Timer.csv<br>
 |   |-- singleWire.csv<br>
-|-- testScript.sh.md<br>
+|-- test2.png<br>
 <br>
-2 directories, 28 files<br>
+2 directories, 30 files<br>
