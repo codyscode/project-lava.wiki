@@ -1,23 +1,5 @@
 .<br>
 |-- Data<br>
-|   |-- 11_03_2019_11_22Test_Timer.csv<br>
-|   |-- 11_03_2019_11_22multiWire.csv<br>
-|   |-- 11_03_2019_11_22singleWire.csv<br>
-|   |-- 17_03_2019_06_32Test_Timer.csv<br>
-|   |-- 17_03_2019_06_32multiWire.csv<br>
-|   |-- 17_03_2019_06_32singleWire.csv<br>
-|   |-- 17_03_2019_09_16Test_Timer.csv<br>
-|   |-- 17_03_2019_09_16multiWire.csv<br>
-|   |-- 17_03_2019_09_16singleWire.csv<br>
-|   |-- 17_03_2019_10_28Test_Timer.csv<br>
-|   |-- 17_03_2019_10_28multiWire.csv<br>
-|   |-- 17_03_2019_10_28singleWire.csv<br>
-|   |-- 17_03_2019_12_08Test_Timer.csv<br>
-|   |-- 17_03_2019_12_08multiWire.csv<br>
-|   |-- 17_03_2019_12_08singleWire.csv<br>
-|   |-- 31_03_2019_23_34Test_Timer.csv<br>
-|   |-- 31_03_2019_23_34multiWire.csv<br>
-|   |-- 31_03_2019_23_34singleWire.csv<br>
 |-- Doc-Algorithm1.md<br>
 |-- Doc-Algorithm2.md<br>
 |-- Doc-Algorithm3.md<br>
@@ -60,4 +42,4 @@
 |-- file_update.sh<br>
 |-- maingraph.png<br>
 <br>
-2 directories, 58 files<br>
+2 directories, 40 files<br>
