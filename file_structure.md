@@ -7,6 +7,9 @@
 |   |-- 06_05_2019_02_48LotsO'Queues.csv<br>
 |   |-- 06_05_2019_02_48singleSetPigeon.csv<br>
 |   |-- 07_05_2019_05_07singleSetPigeon.csv<br>
+|   |-- 07_05_2019_06_002Vectors1Queue.csv<br>
+|   |-- 07_05_2019_06_00LotsO'Queues.csv<br>
+|   |-- 07_05_2019_06_00singleSetPigeon.csv<br>
 |   |-- Poster.png<br>
 |-- Doc-Algorithm1.md<br>
 |-- Doc-Algorithm2.md<br>
@@ -33,27 +36,10 @@
 |   |-- point_06_05_2019_02_482Vectors1Queue.png<br>
 |   |-- point_06_05_2019_02_48LotsO'Queues.png<br>
 |   |-- point_06_05_2019_02_48singleSetPigeon.png<br>
-|   |-- point_11_03_2019_11_22Test_Timer.png<br>
-|   |-- point_11_03_2019_11_22multiWire.png<br>
-|   |-- point_11_03_2019_11_22singleWire.png<br>
-|   |-- point_17_03_2019_06_32Test_Timer.png<br>
-|   |-- point_17_03_2019_06_32multiWire.png<br>
-|   |-- point_17_03_2019_06_32singleWire.png<br>
-|   |-- point_17_03_2019_09_16Test_Timer.png<br>
-|   |-- point_17_03_2019_09_16multiWire.png<br>
-|   |-- point_17_03_2019_09_16singleWire.png<br>
-|   |-- point_17_03_2019_10_28Test_Timer.png<br>
-|   |-- point_17_03_2019_10_28multiWire.png<br>
-|   |-- point_17_03_2019_10_28singleWire.png<br>
-|   |-- point_17_03_2019_12_08Test_Timer.png<br>
-|   |-- point_17_03_2019_12_08multiWire.png<br>
-|   |-- point_17_03_2019_12_08singleWire.png<br>
-|   |-- point_31_03_2019_23_34Test_Timer.png<br>
-|   |-- point_31_03_2019_23_34multiWire.png<br>
-|   |-- point_31_03_2019_23_34singleWire.png<br>
+|   |-- point_07_05_2019_05_07singleSetPigeon.png<br>
 |-- _Footer.md<br>
 |-- file_structure.md<br>
 |-- file_update.sh<br>
 |-- maingraph.png<br>
 <br>
-2 directories, 54 files<br>
+2 directories, 40 files<br>
