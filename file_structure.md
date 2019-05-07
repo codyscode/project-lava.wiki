@@ -7,7 +7,6 @@
 |   |-- 06_05_2019_02_48LotsO'Queues.csv<br>
 |   |-- 06_05_2019_02_48singleSetPigeon.csv<br>
 |   |-- 07_05_2019_05_07singleSetPigeon.csv<br>
-|   |-- 07_05_2019_05_08singleSetPigeon.csv<br>
 |   |-- Poster.png<br>
 |-- Doc-Algorithm1.md<br>
 |-- Doc-Algorithm2.md<br>
@@ -57,4 +56,4 @@
 |-- file_update.sh<br>
 |-- maingraph.png<br>
 <br>
-2 directories, 55 files<br>
+2 directories, 54 files<br>
