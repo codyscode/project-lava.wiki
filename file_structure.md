@@ -10,6 +10,9 @@
 |   |-- 07_05_2019_06_002Vectors1Queue.csv<br>
 |   |-- 07_05_2019_06_00LotsO'Queues.csv<br>
 |   |-- 07_05_2019_06_00singleSetPigeon.csv<br>
+|   |-- 08_05_2019_23_092Vectors1QueuePadded.csv<br>
+|   |-- 08_05_2019_23_09LotsO'Queues.csv<br>
+|   |-- 08_05_2019_23_09singleSetPigeon.csv<br>
 |   |-- Poster.png<br>
 |-- Doc-Algorithm1.md<br>
 |-- Doc-Algorithm2.md<br>
@@ -37,9 +40,12 @@
 |   |-- point_06_05_2019_02_48LotsO'Queues.png<br>
 |   |-- point_06_05_2019_02_48singleSetPigeon.png<br>
 |   |-- point_07_05_2019_05_07singleSetPigeon.png<br>
+|   |-- point_07_05_2019_06_002Vectors1Queue.png<br>
+|   |-- point_07_05_2019_06_00LotsO'Queues.png<br>
+|   |-- point_07_05_2019_06_00singleSetPigeon.png<br>
 |-- _Footer.md<br>
 |-- file_structure.md<br>
 |-- file_update.sh<br>
 |-- maingraph.png<br>
 <br>
-2 directories, 40 files<br>
+2 directories, 46 files<br>
