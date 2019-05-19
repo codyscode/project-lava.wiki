@@ -1,4 +1,4 @@
-#Algorithm 2 - Bitwise Patition#
+# Algorithm 2 - Bitwise Patition
 
 Before I discuss the how this algorithm works, I need to talk about the basic structure used for this algorithm. For this algorithm, there is a shared memory space use by the two sets of threads (since we're moving packets from M input threads to N output thread). The shared memory space contains packets queues; where, a packet queue is a general FIFO queue data structure that hold packets and the number of packet queues corresponds to the number of output threads, so if we have N output threads there will be N packet queues of some size, where the allocated size in this case is 1536, but we'll go more into detail on the size later on.
 
