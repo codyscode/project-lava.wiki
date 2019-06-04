@@ -1,5 +1,6 @@
 # testScript.sh #
 - This script runs the Framework
+- This script is typically only accessed by the mainScript and it is not recommended that users use this instead of managing the framework through the mainScript.
 - The normal test will run 64 m:n iterations such that "n, m < 8, n = 1, m = 1"
   - This data will be moved into the wiki.
 - The quicktest will run only the 1:1 iteration of each algorithm
