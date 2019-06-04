@@ -20,7 +20,7 @@ For this algorithm we have M queues where M is the number of input threads. Each
 
 After getting all the variables assigned, the input thread signals that it is ready and waits for the framework to set the start flag.
 
-A vector of packets is first written to the the queue that only the output thread can see. When that local buffer fills up, the vector is passed to shared memory in vectors so when the output thread is done with a specific segment of the buffer (segment is completely empty) it signals to the input thread and the input thread locks the segment of the buffer and copies the local buffer to the shared buffer, then goes back to writing in the local buffer again. When the segment the input thread is attempting to write to is full it sits on a spin lock until the buffer has space to write to again. Due to testing for absolute performance we used spinlocks to avoid context switches as much as possible. In a real world scenario this would be using semaphores or other sleep based locking methods.
+A vector of packets is first written to the the queue that only the input thread can see. When that local buffer fills up, the vector is passed to shared memory in vectors so when the output thread is done with a specific segment of the buffer (segment is completely empty) it signals to the input thread and the input thread locks the segment of the buffer and copies the local buffer to the shared buffer, then goes back to writing in the local buffer again. When the segment the input thread is attempting to write to is full it sits on a spin lock until the buffer has space to write to again. Due to testing for absolute performance we used spinlocks to avoid context switches as much as possible. In a real world scenario this would be using semaphores or other sleep based locking methods.
 
 The packets are written back to back in the queues in order to save space and pass more packets per memcopy when moving the local buffer to the shared buffer.
 
@@ -37,5 +37,7 @@ After getting all the variables assigned, the output thread signals that it is r
 Output threads check the shared memory segments, searching for one with a complete vector of packets. When it is found, the output thread copies the vector in shared memory to its local buffer, marks the position in shared memory as free, and starts processing the vector in its local buffer.
 
 Each output thead ensures the flows given to it are passed in order. The order is checked using a static array that defines the total number threads being generated per thread times the number of input threads. This is because we dont know which flow is being passed to which output thread allowing freedom.
+
+The output thread indexes through the array using ptrs and using the length member of the packet to determine the index of the next packet.
 
 If a packet is recieved out of order the corresponding thread prints the out of order packet, the buffer it came from, and signals the framework to exit.
