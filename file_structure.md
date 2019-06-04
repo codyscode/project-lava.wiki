@@ -29,6 +29,13 @@
 |   |-- 04_06_2019_08_18Algorithm6.csv<br>
 |   |-- 04_06_2019_08_18Algorithm7.csv<br>
 |   |-- 04_06_2019_08_18Algorithm8.csv<br>
+|   |-- 04_06_2019_10_33Algorithm2.csv<br>
+|   |-- 04_06_2019_10_33Algorithm3.csv<br>
+|   |-- 04_06_2019_10_33Algorithm4.csv<br>
+|   |-- 04_06_2019_10_33Algorithm5.csv<br>
+|   |-- 04_06_2019_10_33Algorithm6.csv<br>
+|   |-- 04_06_2019_10_33Algorithm7.csv<br>
+|   |-- 04_06_2019_10_33Algorithm8.csv<br>
 |   |-- 06_05_2019_02_12Algorithm1.csv<br>
 |   |-- 06_05_2019_02_12Algorithm3.csv<br>
 |   |-- 06_05_2019_02_12Algorithm4.csv<br>
@@ -99,6 +106,13 @@
 |   |-- point_04_06_2019_04_59Algorithm6.png<br>
 |   |-- point_04_06_2019_04_59Algorithm7.png<br>
 |   |-- point_04_06_2019_04_59Algorithm8.png<br>
+|   |-- point_04_06_2019_08_18Algorithm2.png<br>
+|   |-- point_04_06_2019_08_18Algorithm3.png<br>
+|   |-- point_04_06_2019_08_18Algorithm4.png<br>
+|   |-- point_04_06_2019_08_18Algorithm5.png<br>
+|   |-- point_04_06_2019_08_18Algorithm6.png<br>
+|   |-- point_04_06_2019_08_18Algorithm7.png<br>
+|   |-- point_04_06_2019_08_18Algorithm8.png<br>
 |   |-- point_06_05_2019_02_12Algorithm1.png<br>
 |   |-- point_06_05_2019_02_12Algorithm3.png<br>
 |   |-- point_06_05_2019_02_12Algorithm4.png<br>
@@ -127,4 +141,4 @@
 |-- file_structure.md<br>
 |-- file_update.sh<br>
 <br>
-2 directories, 125 files<br>
+2 directories, 139 files<br>
