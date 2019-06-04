@@ -22,6 +22,13 @@
 |   |-- 04_06_2019_04_59Algorithm6.csv<br>
 |   |-- 04_06_2019_04_59Algorithm7.csv<br>
 |   |-- 04_06_2019_04_59Algorithm8.csv<br>
+|   |-- 04_06_2019_08_18Algorithm2.csv<br>
+|   |-- 04_06_2019_08_18Algorithm3.csv<br>
+|   |-- 04_06_2019_08_18Algorithm4.csv<br>
+|   |-- 04_06_2019_08_18Algorithm5.csv<br>
+|   |-- 04_06_2019_08_18Algorithm6.csv<br>
+|   |-- 04_06_2019_08_18Algorithm7.csv<br>
+|   |-- 04_06_2019_08_18Algorithm8.csv<br>
 |   |-- 06_05_2019_02_122Vectors1Queue.csv<br>
 |   |-- 06_05_2019_02_12LotsO'Queues.csv<br>
 |   |-- 06_05_2019_02_12singleSetPigeon.csv<br>
@@ -86,6 +93,13 @@
 |   |-- point_03_06_2019_20_19Algorithm6.png<br>
 |   |-- point_03_06_2019_20_19Algorithm7.png<br>
 |   |-- point_03_06_2019_20_19Algorithm8.png<br>
+|   |-- point_04_06_2019_04_59Algorithm2.png<br>
+|   |-- point_04_06_2019_04_59Algorithm3.png<br>
+|   |-- point_04_06_2019_04_59Algorithm4.png<br>
+|   |-- point_04_06_2019_04_59Algorithm5.png<br>
+|   |-- point_04_06_2019_04_59Algorithm6.png<br>
+|   |-- point_04_06_2019_04_59Algorithm7.png<br>
+|   |-- point_04_06_2019_04_59Algorithm8.png<br>
 |   |-- point_06_05_2019_02_122Vectors1Queue.png<br>
 |   |-- point_06_05_2019_02_12LotsO'Queues.png<br>
 |   |-- point_06_05_2019_02_12singleSetPigeon.png<br>
@@ -116,4 +130,4 @@
 |-- file_update.sh<br>
 |-- maingraph.png<br>
 <br>
-2 directories, 114 files<br>
+2 directories, 128 files<br>
