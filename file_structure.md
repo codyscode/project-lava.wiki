@@ -15,6 +15,13 @@
 |   |-- 03_06_2019_20_19Algorithm6.csv<br>
 |   |-- 03_06_2019_20_19Algorithm7.csv<br>
 |   |-- 03_06_2019_20_19Algorithm8.csv<br>
+|   |-- 04_06_2019_04_59Algorithm2.csv<br>
+|   |-- 04_06_2019_04_59Algorithm3.csv<br>
+|   |-- 04_06_2019_04_59Algorithm4.csv<br>
+|   |-- 04_06_2019_04_59Algorithm5.csv<br>
+|   |-- 04_06_2019_04_59Algorithm6.csv<br>
+|   |-- 04_06_2019_04_59Algorithm7.csv<br>
+|   |-- 04_06_2019_04_59Algorithm8.csv<br>
 |   |-- 06_05_2019_02_122Vectors1Queue.csv<br>
 |   |-- 06_05_2019_02_12LotsO'Queues.csv<br>
 |   |-- 06_05_2019_02_12singleSetPigeon.csv<br>
@@ -40,6 +47,7 @@
 |   |-- 20_05_2019_02_49Algorithm6.csv<br>
 |   |-- 20_05_2019_02_49Algorithm7.csv<br>
 |   |-- 20_05_2019_02_49Algorithm8.csv<br>
+|   |-- Final_Comparison.png<br>
 |   |-- Poster.png<br>
 |-- Depricated-Doc-Algorithm1.md<br>
 |-- Depricated-Doc-Algorithm2.md<br>
@@ -53,9 +61,9 @@
 |-- Doc-Wrapper.md<br>
 |-- Doc-mainScript.sh.md<br>
 |-- Doc-testScript.sh.md<br>
-|-- Final_Comparison.png<br>
 |-- Home.md<br>
 |-- Plots<br>
+|   |-- Poster.png<br>
 |   |-- bar_collection_1.png<br>
 |   |-- bar_collection_2.png<br>
 |   |-- bar_collection_3.png<br>
@@ -64,6 +72,20 @@
 |   |-- bar_collection_6.png<br>
 |   |-- bar_collection_7.png<br>
 |   |-- bar_collection_8.png<br>
+|   |-- point_03_06_2019_09_05Algorithm2.png<br>
+|   |-- point_03_06_2019_09_05Algorithm3.png<br>
+|   |-- point_03_06_2019_09_05Algorithm4.png<br>
+|   |-- point_03_06_2019_09_05Algorithm5.png<br>
+|   |-- point_03_06_2019_09_05Algorithm6.png<br>
+|   |-- point_03_06_2019_09_05Algorithm7.png<br>
+|   |-- point_03_06_2019_09_05Algorithm8.png<br>
+|   |-- point_03_06_2019_20_19Algorithm2.png<br>
+|   |-- point_03_06_2019_20_19Algorithm3.png<br>
+|   |-- point_03_06_2019_20_19Algorithm4.png<br>
+|   |-- point_03_06_2019_20_19Algorithm5.png<br>
+|   |-- point_03_06_2019_20_19Algorithm6.png<br>
+|   |-- point_03_06_2019_20_19Algorithm7.png<br>
+|   |-- point_03_06_2019_20_19Algorithm8.png<br>
 |   |-- point_06_05_2019_02_122Vectors1Queue.png<br>
 |   |-- point_06_05_2019_02_12LotsO'Queues.png<br>
 |   |-- point_06_05_2019_02_12singleSetPigeon.png<br>
@@ -77,11 +99,21 @@
 |   |-- point_08_05_2019_23_092Vectors1QueuePadded.png<br>
 |   |-- point_08_05_2019_23_09LotsO'Queues.png<br>
 |   |-- point_08_05_2019_23_09singleSetPigeon.png<br>
-|-- Poster.png<br>
+|   |-- point_10_05_2019_03_362Vectors1Queue.png<br>
+|   |-- point_13_05_2019_00_28FullMultWire.png<br>
+|   |-- point_13_05_2019_00_40ContiguousVectors.png<br>
+|   |-- point_13_05_2019_00_552ContiguousVectors1Queue.png<br>
+|   |-- point_20_05_2019_02_49Algorithm1.png<br>
+|   |-- point_20_05_2019_02_49Algorithm2.png<br>
+|   |-- point_20_05_2019_02_49Algorithm3.png<br>
+|   |-- point_20_05_2019_02_49Algorithm4.png<br>
+|   |-- point_20_05_2019_02_49Algorithm5.png<br>
+|   |-- point_20_05_2019_02_49Algorithm6.png<br>
+|   |-- point_20_05_2019_02_49Algorithm7.png<br>
+|   |-- point_20_05_2019_02_49Algorithm8.png<br>
 |-- _Footer.md<br>
 |-- file_structure.md<br>
 |-- file_update.sh<br>
 |-- maingraph.png<br>
-|-- point_07_05_2019_05_07singleSetPigeon.png<br>
 <br>
-2 directories, 82 files<br>
+2 directories, 114 files<br>
