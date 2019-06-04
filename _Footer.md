@@ -1,1 +1,1 @@
-Note: Our CSV files will not appear here but are part of the repo when pulled to your machine.
+Note: All non markdown files will not appear here but are part of the repository when pulled to your machine. Viewing the file_structure.md file will show the structure and content of the repository.
