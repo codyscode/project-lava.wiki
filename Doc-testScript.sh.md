@@ -1,2 +1,12 @@
 # testScript.sh #
-This script runs the 64 m:n iterations such that "n, m < 8, n = 0, m = 0"
+- This script runs the Framework
+- This script is typically only accessed by the mainScript and it is not recommended that users use this instead of managing the framework through the mainScript.
+- The normal test will run 64 m:n iterations such that "n, m < 8, n = 1, m = 1"
+  - This data will be moved into the wiki.
+- The quicktest will run only the 1:1 iteration of each algorithm
+  - This data is not saved
+- The script can also run a specific iteration if given the command
+  - This can be in the form of a specific iteration of a single algorithm
+    - The data for this run will not be moved to the wiki
+  - It can also be a normal run (64 iterations) of a single algorithm
+    - In this case the runs data will be moved to the wiki
