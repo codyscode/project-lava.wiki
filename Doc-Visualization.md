@@ -2,7 +2,7 @@
 
 The purpose of this script is to tangibly see the results of the runs of the framework code with various Algorithms. The python script parses through CSV data files that the framework will create to make scatter plots or Bar graphs to represent the data points in an easier manner. The “.csv” files will have the format:
 
-Algorithm,Input,Output,Bits
+Algorithm,Input,Output,Bits\
 Algorithm1,1,1,37667
 
 Algorithm states the algorithm used for the run.
