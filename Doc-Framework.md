@@ -1,37 +1,55 @@
 # Framework #
 
-The purpose of the framework is to act as a testbed for testing various algorithms in a controlled environment, while also not bottlenecking algorithms. The framework consists of a variable number (chosen by user) of input and output queues that help process packets. Input and output queues are assigned to their own thread and each thread is assigned to a core to avoid the cpu scheduler impacting performance.
+The purpose of the framework is to act as a testbed for testing various algorithms in a controlled environment, while also not bottlenecking algorithms. The framework consists of a standard interface for algorithms to define methods for and are linked upon compilation. The framework in a sense is a controlled testing environment that outputs results of the performance of algorithms ran in it.
 
 ## int main(int argc, char** argv) ##
 
-The framework starts with error checking and making sure the correct number of arguments are passed on the command line. To run the algorithm, from the command line do: `sudo ./framework <input queue count> <output queue count>`. The framework supports anywhere from 1 to 8 input queues and 1 to 8 output queues. Sudo is required as we are repinning threads to certain cpus and this requires sudo access. 
+The framework starts with error checking and making sure the correct number of arguments are passed on the command line. To run the algorithm, from the command line do: `sudo ./framework <input queue count> <output queue count>`. The framework supports anywhere from 1 to 8 input queues and 1 to 8 output queues. Sudo is required as we are repinning threads to certain cpus and this requires sudo access. The framework then does error checking to ensure that the user entered a valid number of input and output queues.
+
+Next the framwork calls `check_if_ideal_conditions()` to ensure that the testing environment is as controlled as possible. We do this second as this is the most important piece that defines if we should even setup the test or not.
 
 Next, the framework assigns its main thread to core 0 on the cpu using `assign_to_zero()` which uses sudo access to repin the thread onto a cpu (more documentation can be found in global.md). The purpose of this is to ensure the main thread isnt randomly assigned to a core that an input or output thread is assigned to as the scheduling for input and output threads is set to max priority on a core , meaning the thread is never kicked off. By assigning the main thread to a specific core we ensure that it will always have cpu time to allow it to spawn all the threads it needs in a quick manner.
 
-The framework then does error checking to ensure that the user entered a valid number of input and output queues.
+The flags for the barriers for the threads is put up (startFlag set to 0). This flag controls when all the threads should start their work. Additionally the flag signaling to stop is unset (endFlag set to 0).
 
 Next, the framework initializes the thread attributes `attrs` to tell any thread with `attrs` that we want to set its schedule. The function `pthread_attr_setinheritsched(&attrs, PTHREAD_EXPLICIT_SCHED)` returns 0 if it succeeds. It then initializes the input and output queues by setting all positions in the queue to 0 and its initial read and write positions to 0.
 
-For input queues, each queue gets its own thread and is managed by `void* input_thread(void *args)`. The arguments passed in are the core number the thread should be assigned to, the queue's number, and the associated queue struct. The thread is detached as it needs to continuously run even after an algorithm's thread returns to finish handling leftover packets. Detaching allows the thread to be properly freed upon termination of the framework.
+After everything is setup, the framework calls the users run function to setup anything that they need for their algorithm. Whatever they need, whether it be extra helper threads, or initializing queues, should be defined in the users `pthread * run()` function. 
 
-For output queues, each queue gets its own thread and is managed by `void* processing_thread(void *args)`. The arguments passed in are the core number the thread should be assigned to, the queue's number,and the associated queue struct. If anything is passed out of order, the thread prints the error to the console then calls `exit(1)` to kill the process and indicate an error. The thread is detached as it needs to continuously run even after an algorithm's thread returns to finish handling leftover packets. Detaching allows the thread to be properly freed upon termination of the framework.
+The next thing to is spawn the user threads and we do this by calling the `spawn_input_threads()` and `spawn_output_threads()` to spawn all the threads. Each thread should signal when they are ready to pass packets by setting the appropriate flag.
 
-To manage the run function properly, the framework waits for all input queues to fill completely with data before calling `run()` which starts an algorithm. Upon `run()` returning the framework waits until all output queues have processed everything in their queues. The purpose of this is that we are counting the number of packets passed by an algorithm and the output queues maintain a counter each time they "process" a packet. 
+Once the threads have signaled they are ready and error checking is done using `check_threads()` method (ensures that no thread started early and all threads have signaled they are ready). The framework drops the barrier by setting the startFlag to 1 and starting the alarm function (defined in global).
 
-Upon determining the count, the framework creates an output file that is a .csv format. The file is named after the name defined in the algorithm.c file using `getName()`. The line printed to an output file is 4 comma separated values: algorithm name, input queue count, output queue count, packets passed per second. The framework then prints out this same information to the console.
+While the counter is counting down, the framework takes samples of total bits passed and outputs this estimate to this user during this time. It additionally prints out the remaining time. All of this is done in the `monitor_threads()` method.
 
-## void* input_thread(void *args) ##
+Upon termination, the alarm function signals an interrupt and kills all threads using `pthread_cleanup()`. It additionally calculated the total bits passed in the time and then divides it by the time to get the bits per second passed.
 
-This is the method that manages an input queue and generates packets to be fill the input queue. Each input queue generates a number defined number of separate flows equal to the global variable `FLOWS_PER_QUEUE`. The thread runs continuously and operates on a spin lock. Due to the spinlock the queue doesnt need to lock when it is also accessed (properly) by an another thread because when it writes a packet to its queue, it sets a flag (the flow member) to a non-zero value to indicate the packet is valid. When the queue fills up the input thread cycles in a while loop on the next spot to write until it becomes free. This ensures that data is accessed in FIFO order by whoever is accessing it, and allows concurrent access by the input thread and any other thread (in proper order).
+Finally, the framework creates an output file that is a .csv format. The file is named after the name defined in the algorithm.c file using `getName()`. The line printed to an output file is 4 comma separated values: algorithm name, input queue count, output queue count, average bits passed per second. The framework then prints out this same information to the console.
 
-The queue is a circular queue array, which means each data position is of fixed size, but the data being stored can be smaller than the fixed size. This leads to less efficient space use, but allows faster access within the array. The queue circles back to the beginning once it reaches the end.
+## void check_if_ideal_conditions() ##
 
-To grab a packet properly from the input queue, the given thread should grab all data first, then set the flow to 0 to indicate all data has been grabbed and the spot is free to write over. The queue struct has a member that the algorithm can manipulate to manage where to read from next.
+This is an error checking method to ensure that the number of processes running on the system is consistent across testing various algorithms. It does so by executing "ps-au" using the `system()` command and piping the output into a temp file. The temp file is then parsed and ignores lines that contain any of the strings in the toIgnore array. If a process is discovered that does not contain a substring in the toIgnore array, the user is prompted whether they want to continue the test or not. Before completion of the method, the temp file is closed then deleted from the system.
 
-## void* processing_thread(void *args) ##
+## void init_built_in_queues() ##
+Because the framework comes with built-in queues that users can use in their algorithms, these queues need to be reset each time as C doesnt do this for you automatically. So this method just inintializes everything to its base vale and then returns.
 
-This is the method that manages an output queue and "processes" packets to ensure they are passed in order. According to the problem contraints each output queue is meant to process a certain flow and only that flow (the flow is determined by the algorithm). To account for this an expected array of all flows is initialized to 0 and is incremented upon seeing a packet of a given flow. The expected array works by indexing into it using the flow and comparing the order member to the expected member. If the expected is equal to the order in the packet, then the thread continuous processing normally. If an order is different from the expected, then it means a packet was passed out of order and an error message is printed to the console and `exit(1)` is called. When a packet is finished processing, the thread sets the flow to 0 to indicate the space is free to write to.
+## void spawn_input_threads(pthread_attr_t attrs, function input_thread) ##
 
-The queue is a circular queue array, which means each data position is of fixed size, but the data being stored can be smaller than the fixed size. This leads to less efficient space use, but allows faster access within the array. The queue circles back to the beginning once it reaches the end.
+This is a method that grabs the method defined in algorithm.c for what an input thread should do with the packets its outputing. If the user doesnt define this method the framework exits and error message is printed. After grabbing the method from the algorithm.c file, the framework spawns M input threads, defined by the user on the command line. An argument struct is created to pass a base core and the relative index of said thread in the set of input threads.
 
-To pass a packet properly to the output queue, the given thread should fill all data first, then change the flow from 0 to indicate all data has been passed and the spot is ready to read. The queue struct has a member that the algorithm can manipulate to manage where to write to next.
+## void spawn_output_threads(pthread_attr_t attrs, function processing_thread) ##
+
+This is a method that grabs the method defined in algorithm.c for what an output thread should do with the packets its recieving. If the user doesnt define this method the framework exits and error message is printed. After grabbing the method from the algorithm.c file, the framework spawns N output threads, defined by the user on the command line. An argument struct is created to pass a base core and the relative index of said thread in the set of output threads.
+
+## void check_threads() ##
+
+The purpose of this method is to ensure that no thread has started before it shouldve to keep results consistent and to ensure that the user has created their algorithm to set the appropriate flags properly. It does so by checking the count of packets passed (this count is used at the end to determine the results of the algorithm). If a thread is found to be working before it should the framework outputs this information and the testing is stopped.
+
+## void monitor_threads() ##
+
+The purpose of this method is to output to the user an estimation of how their algorithm is performing. It doesnt impact the performance of the system as the main framework thread is pinned to core 0 and other threads are pinned to other cores. It does so by spinning through a while loop until time is up and every 2 seconds it updates the estimated bits per second and every second it updates the time remaining.
+
+## void output_data() ##
+
+Once the data has been computed it is read by this method and the results are formatted to a csv file. If the csv file for the algorithm exists already, the results are appended to it. Otherwise the file is created then the results are written to it. The data is outputed in a csv format with the following columns: algorithm, input, output, bits. The first defines the algorithm name, the second defines the number of input threads, the third defines the number of output threads, and the last defines the average bits per second.
+
