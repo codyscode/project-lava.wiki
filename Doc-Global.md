@@ -1,14 +1,10 @@
 # Global #
 
-This file is for defining any functions that the framework may need. The associated header file contains the declaration of the functions and any global variables the framework may need.
+This file is for defining any functions that the framework may need. The associated header file contains the declaration of the functions and any global variables the framework may need. The macros are pretty self explanatory and you can refer to the comments above each set to determine where they are used.
 
-## void set_thread_props(int tgt_core) ##
+## void set_thread_props(int tgt_core, long sched) ##
 
-This function is called within a thread and sets its schedule to max priority and then assigns it to only run on a specific CPU (tgt_core). 
-
-## void assign_to_zero() ##
-
-This function is similar to `set_thread_props()`, however it specifically assigns a thread to core 0 and doesn't mess with its scheduling.
+This function is called within a thread and sets its schedule to max priority and then assigns it to only run on a specific CPU (tgt_core). If the user passes 0 as the sched argument, then the schedule is not touched for the user. Otherwise the schedule is set to what the user defines. For maximum priority the schedule should be set to 2.
 
 ## Alarm: alarm_init() void alarm_start() void sig_alrm(int signo)  ##
 
@@ -42,17 +38,16 @@ This struct is used solely for passing arguments to the input and output threads
 
 Members:
 * queue (*queue_t) - pointer to the first queue for the thread to write to/process  
-* queueNum (size_t) - The queue number relative to other queues, used to index in queue array  
+* threadNum (size_t) - The thread number relative to other threads in its set, used to index in shared queue array usually.
 * coreNum (size_t) - used to define which core the processing queue should be assigned to  
 
 ## Input and Output Structs ##
 
-These structs organize the data for the input and output queues and everything that would be needed to access them concurrently by itself and by other threads.
+These structs organize the data for the input and output queues and everything that would be needed to access them concurrently by itself and by other threads. We make an array of these so that each input and output thread gets its own.
 
 Members:
-* queueCount (size_t) - The number of input/output queues
-* threadIds (pthread_t) - The Id's for ech input/output thread
-* threadArgs (threadArgs_t) - Arguments to be passed to input/output threads
-* locks (pthread_mutex_t) - mutex locks for each input/output queue
-* queues (queue_t) - an array queue structs
-* finished (size_t) - flag that indicates when a given thread has generated x number of packets
+* threadId (pthread_t) - The Id's for ech input/output thread
+* threadArg (threadArgs_t) - Arguments to be passed to input/output threads
+* queues (queue_t) - a built in queue, that the threads can use if they want
+* bytecount (size_t) - the number of packets said output thread has processed
+* readyFlag - flag that signals that the thread is ready
