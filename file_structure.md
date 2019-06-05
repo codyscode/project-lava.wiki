@@ -36,6 +36,14 @@
 |   |-- 04_06_2019_10_33Algorithm6.csv<br>
 |   |-- 04_06_2019_10_33Algorithm7.csv<br>
 |   |-- 04_06_2019_10_33Algorithm8.csv<br>
+|   |-- 05_06_2019_01_24Algorithm1.csv<br>
+|   |-- 05_06_2019_01_24Algorithm2.csv<br>
+|   |-- 05_06_2019_01_24Algorithm3.csv<br>
+|   |-- 05_06_2019_01_24Algorithm4.csv<br>
+|   |-- 05_06_2019_01_24Algorithm5.csv<br>
+|   |-- 05_06_2019_01_24Algorithm6.csv<br>
+|   |-- 05_06_2019_01_24Algorithm7.csv<br>
+|   |-- 05_06_2019_01_24Algorithm8.csv<br>
 |   |-- 06_05_2019_02_12Algorithm1.csv<br>
 |   |-- 06_05_2019_02_12Algorithm3.csv<br>
 |   |-- 06_05_2019_02_12Algorithm4.csv<br>
@@ -67,9 +75,16 @@
 |-- Depricated-Doc-Algorithm3.md<br>
 |-- Depricated-Doc-Framework.md<br>
 |-- Depricated-Doc-Global.md<br>
+|-- Doc-Algorithm1.md<br>
 |-- Doc-Algorithm2.md<br>
+|-- Doc-Algorithm3.md<br>
 |-- Doc-Algorithm4.md<br>
+|-- Doc-Algorithm5.md<br>
 |-- Doc-Algorithm6.md<br>
+|-- Doc-Algorithm7.md<br>
+|-- Doc-Algorithm8.md<br>
+|-- Doc-Framework.md<br>
+|-- Doc-Global.md<br>
 |-- Doc-Visualization.md<br>
 |-- Doc-Wrapper.md<br>
 |-- Doc-mainScript.sh.md<br>
@@ -113,6 +128,13 @@
 |   |-- point_04_06_2019_08_18Algorithm6.png<br>
 |   |-- point_04_06_2019_08_18Algorithm7.png<br>
 |   |-- point_04_06_2019_08_18Algorithm8.png<br>
+|   |-- point_04_06_2019_10_33Algorithm2.png<br>
+|   |-- point_04_06_2019_10_33Algorithm3.png<br>
+|   |-- point_04_06_2019_10_33Algorithm4.png<br>
+|   |-- point_04_06_2019_10_33Algorithm5.png<br>
+|   |-- point_04_06_2019_10_33Algorithm6.png<br>
+|   |-- point_04_06_2019_10_33Algorithm7.png<br>
+|   |-- point_04_06_2019_10_33Algorithm8.png<br>
 |   |-- point_06_05_2019_02_12Algorithm1.png<br>
 |   |-- point_06_05_2019_02_12Algorithm3.png<br>
 |   |-- point_06_05_2019_02_12Algorithm4.png<br>
@@ -141,4 +163,4 @@
 |-- file_structure.md<br>
 |-- file_update.sh<br>
 <br>
-2 directories, 139 files<br>
+2 directories, 161 files<br>
