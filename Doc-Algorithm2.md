@@ -24,6 +24,6 @@ The algorithm is the flow in the shared buffer as a spin lock where a flow of 0 
 
 Partitioning out the output threads shared buffer between the input threads stop cache line from bouncing back and forth between the input threads, but each input thread can only write to within its own partition.
 
-## 
-
+## void * output_thread(void * args) ##
+Since the output thread holds the shared queue. It processes the entire queue sequentially. When an empty space is found in a partition it jumps to the next. If a packet is found, it is then memcpy'ed locally. That's the high level idea anyway. 
 
