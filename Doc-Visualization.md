@@ -27,19 +27,27 @@ checkDirectory(); - deals with grabbing the data in the CSV file runs and analyz
 
 The next few functions are the ones that plot. These functions create plots with a set x and y axis usually being bits and input or output queues depending on the type of plot function set. They then create the plots and move the plot images to the "Plots" directory. 
 
+
 catSubPlot(); - creates a cat plot with the input queues as the x axis and the y axis as gigabits per second.The output queues are the ones being plotted
+
 barSubPlot(); - creates a bar plot with the output queues as the x axis and the gigabits as the y axis. Each algorithm gets plotted
+
 posterPlot(); - creates a bar plot with the average gigabits per second of each algorithm
+
 lineSubPlot(); - creates a line plot for an algorithm and for input and output queues 1-8.  
 
 The last few functions run the plot functions with data inputted from the checkDirectory(); function. 
 runCat(); - runs the data through the catSubPlot function
+
 runLine(); - runs the data through the lineSubPlot function
+
 singleRun(); - runs a line plot for one run of data
+
 collectionRun(); - runs a line plot for runs 1-1 to 8-8 
+
 posterRun(); - creates a bar graph for each run of 4-8, 8-4, and 8-8 for each algorithm
+
 algorithmComparison(); - compares the averages of each algorithm 
-efficientRun(); - finds the algorithm with the highest gigabits per second on average
 
 
 
